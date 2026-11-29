@@ -85,6 +85,20 @@ alias ports='ss -tulanp'
 alias myip='curl -s ip.sb'
 export PATH="$HOME/.local/bin:$PATH"
 
+idea() (
+    local launcher target
+    launcher=$(whence -p idea64.exe) || {
+        print -u2 'idea: idea64.exe was not found on PATH'
+        return 127
+    }
+    launcher=$(realpath -- "$launcher") || return
+    target=$(realpath -- "${1:-.}") || return
+    target=$(wslpath -w "$target") || return
+    # IntelliJ's WSL integration expects a drive-letter working directory.
+    cd -q -- "${launcher:h}" || return
+    "$launcher" "$target" </dev/null >/dev/null &
+)
+
 # 敏感环境变量（API 密钥等）放在独立的私密文件中
 [ -f "$HOME/.config/env.sh" ] && source "$HOME/.config/env.sh"
 
