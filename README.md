@@ -1,4 +1,4 @@
-# Zsh、Vim 与 Git 提交配置
+# Zsh、Vim、AstroNvim 与 Git 提交配置
 
 当前 Linux / WSL 开发环境的配置快照。配置文件按家目录中的相对路径保存。
 
@@ -7,6 +7,7 @@
 - `.zshrc`、`.zshenv`：Oh My Zsh、NVM / Conda 延迟加载、代理、别名。
 - `.config/starship.toml`、`.config/terminal-welcome.zsh`：提示符与终端欢迎信息。
 - `.vimrc`、`.config/vim/`：Vim 配置、主题、Python / C / C++ 补全、格式化、运行和剪贴板辅助功能。
+- `.config/astronvim/`：AstroNvim 配置、插件版本锁和 [使用手册](.config/astronvim/README.md)。
 - `.vim/templates/python.py`：带个人信息栏的力扣刷题模板。
 - `.config/aicommits/`：中文详细提交信息模板、hook 接入脚本和维护说明。
 - [Vim 快捷键说明](.config/vim/README.md)：`;?` 或 `:VimKeys` 在 Vim 内打开。
@@ -96,6 +97,18 @@ Ruff 报告的未使用导入、局部变量、类型注解，以及已启用的
 NERDTree 在首次调用文件树命令或打开目录时加载，保留目录浏览和文件菜单。
 本机启动测量各 7 次的中位数：普通启动约 52 → 19 ms，Python 文件约 70 → 33 ms；不包含语言服务就绪时间。
 完整验证记录见 [VALIDATION.md](.config/vim/VALIDATION.md)。
+
+### AstroNvim
+
+备份已有的 AstroNvim 配置，并安装与配置兼容的 Neovim、C 编译器和 Tree-sitter CLI。从仓库目录执行：
+
+```sh
+mkdir -p ~/.config/astronvim
+cp -R .config/astronvim/. ~/.config/astronvim/
+NVIM_APPNAME=astronvim nvim
+```
+
+在 Neovim 内运行 `:Lazy restore`，按 `lazy-lock.json` 恢复插件版本。Zsh 启动函数、Python 模板及其他依赖见 [AstroNvim 使用手册](.config/astronvim/README.md)。
 
 ### AI Git 提交信息
 
